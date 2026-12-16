@@ -1,0 +1,50 @@
+<section class="movies-section">
+  <h2 class="section-heading">Películas mejor valoradas</h2>
+
+  <div *ngIf="loading()" class="status-box">
+    Cargando cartelera...
+  </div>
+
+  <div *ngIf="!loading() && errorMessage()" class="status-box status-error">
+    {{ errorMessage() }}
+  </div>
+
+  <!-- Mostrar la lista de películas solo si no hay error y no se está cargando -->
+  <div *ngIf="!loading() && !errorMessage()" class="movies-grid">
+    <!--Iteración sobre la lista de películas utilizando *ngFor para generar un artículo por cada película-->
+    <article *ngFor="let movie of movies()" class="movie-card">
+      <div class="poster-wrapper">
+        <img
+          [src]="getPosterUrl(movie.poster_path)"
+          [alt]="'Póster de ' + movie.title"
+          class="movie-poster"
+          loading="lazy"
+        />
+      </div>
+
+      <!-- Mostrar la información de la película -->
+      <div class="movie-body">
+        <div class="movie-meta">
+          <span class="rating-badge">★ {{ movie.vote_average | number: '1.1-1' }} / 10</span>
+          <span class="release-year" *ngIf="movie.release_date">
+            {{ movie.release_date | slice: 0 : 4 }}
+          </span>
+        </div>
+
+        <h3 class="movie-title">{{ movie.title }}</h3>
+
+        <!-- Mostrar la sinopsis de la película o un mensaje por defecto si no está disponible -->
+        <p class="movie-overview">
+          {{ movie.overview || 'Sinopsis disponible próximamente.' }}
+        </p>
+
+        <!-- Enlace para ver el detalle de la película utilizando [routerLink] para navegar a la ruta correspondiente -->
+        <div class="card-actions">
+          <a [routerLink]="['/movie', movie.id]" class="btn-primary">
+            Ver Detalle
+          </a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>

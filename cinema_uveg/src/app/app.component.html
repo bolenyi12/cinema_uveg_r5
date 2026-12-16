@@ -1,0 +1,29 @@
+<div class="app-shell">
+  <header class="site-header">
+    <div class="header-top">
+      <!-- sección del encabezado superior -->
+      <a routerLink="/movies" class="brand-title">Cinema UVEG</a>-->
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a
+          routerLink="/movies"
+          routerLinkActive="active"
+          class="nav-link"
+        >
+          Cartelera
+        </a>
+      </nav>
+    </div>
+
+    <!-- sección del encabezado inferior -->
+    <hr class="header-divider" />
+    <p class="header-description">
+      Selección de películas mejor valoradas consultadas en tiempo real desde The Movie Database
+      (TMDB) como espacio cultural y académico de la comunidad UVEG.
+    </p>
+  </header>
+
+  <!-- sección principal del contenido -->
+  <main class="main-content">
+    <router-outlet />
+  </main>
+</div>

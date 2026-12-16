@@ -1,0 +1,56 @@
+<section class="detail-wrapper">
+  <div *ngIf="loading()" class="status-box">
+    Cargando detalles de la película...
+  </div>
+
+  <div *ngIf="!loading() && errorMessage()" class="status-box status-error">
+    <p>{{ errorMessage() }}</p>
+    <a routerLink="/movies" class="btn-back">Volver a la lista</a>
+  </div>
+
+  <article *ngIf="!loading() && movie() as currentMovie" class="detail-card">
+    <div class="backdrop-banner">
+      <!-- Mostrar la imagen de fondo (backdrop) de la película o el póster si no hay backdrop disponible -->
+      <img
+        [src]="getBackdropUrl(currentMovie.backdrop_path || currentMovie.poster_path)"
+        [alt]="'Fondo de ' + currentMovie.title"
+        class="backdrop-img"
+      />
+      <div class="backdrop-overlay"></div>
+    </div>
+
+    <div class="detail-content">
+      <div class="poster-column">
+        <!-- Mostrar el póster de la película -->
+        <img
+          [src]="getPosterUrl(currentMovie.poster_path)"
+          [alt]="'Póster de ' + currentMovie.title"
+          class="detail-poster"
+        />
+      </div>
+
+      <div class="info-column">
+        <h2 class="detail-title">{{ currentMovie.title }}</h2>
+
+        <div class="meta-row">
+          <!-- Mostrar la calificación y la fecha de estreno de la película si está disponible -->
+          <span class="meta-chip">★ Calificación: {{ currentMovie.vote_average | number: '1.1-1' }} / 10</span>
+          <span class="meta-chip" *ngIf="currentMovie.release_date">
+            Fecha de estreno: {{ currentMovie.release_date }}
+          </span>
+        </div>
+
+        <h3 class="sub-heading">Sinopsis</h3>
+        <!-- Mostrar la sinopsis de la película o un mensaje por defecto si no está disponible -->
+        <p class="detail-overview">
+          {{ currentMovie.overview || 'No hay una sinopsis disponible para esta película.' }}
+        </p>
+
+        <div class="detail-actions">
+          <!-- Enlace para volver a la lista de películas -->
+          <a routerLink="/movies" class="btn-back">← Volver a la lista</a>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
